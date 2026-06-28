@@ -1,0 +1,28 @@
+{
+  "name": "Webpage Reading List",
+  "description": "Save and organize webpages into a nested, categorized list with custom notes.",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reading List Manager"
+  },
+  "commands": {
+    "save-page": {
+      "suggested_key": {
+        "default": "Alt+Z",
+        "mac": "Alt+Z"
+      },
+      "description": "Save current page to Reading List"
+    }
+  }
+}

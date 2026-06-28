@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Reading List</h1>
+      
+      <!-- Primary Save Button -->
+      <button id="saveBtn" class="save-button">SAVE PAGE</button>
+      <div id="statusMessage" class="message"></div>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search pages, notes, URLs...">
+      </div>
+      
+      <!-- Category Navigation (Breadcrumbs) -->
+      <div id="breadcrumbs" class="breadcrumbs">
+        <!-- Breadcrumbs injected here, e.g., All > Tech > JS -->
+      </div>
+
+      <!-- Add Category Panel (Adds under active category) -->
+      <div class="category-management">
+        <input type="text" id="newCategoryInput" placeholder="New subfolder name...">
+        <button id="addCategoryBtn">ADD</button>
+      </div>
+
+      <!-- Subcategories (Chips) -->
+      <div class="subheader-label">Subfolders</div>
+      <div id="subcategoriesList" class="subcategories-list">
+        <!-- Subcategory chips injected here -->
+      </div>
+
+      <!-- Saved Pages List -->
+      <div class="subheader-label">Pages</div>
+      <div id="pagesList" class="pages-list">
+        <!-- Saved pages injected here -->
+      </div>
+
+      <!-- Backup / Export Controls -->
+      <div class="export-controls">
+        <button id="exportJsonBtn" class="secondary-btn">Backup (JSON)</button>
+        <button id="exportCsvBtn" class="secondary-btn">Export CSV</button>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
