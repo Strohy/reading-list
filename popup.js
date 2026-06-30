@@ -342,6 +342,10 @@ function renderPages() {
       const favSrc = page.faviconUrl || DEFAULT_FAVICON;
       const notesHtml = page.notes ? `<div class="page-notes">${escapeHtml(page.notes)}</div>` : "";
       const descHtml = page.description ? `<div class="page-desc">${escapeHtml(page.description)}</div>` : "";
+      const baseUrl = page.url.includes("#") ? page.url.split("#")[0] : page.url;
+      const scrollUrl = (page.scrollX > 0 || page.scrollY > 0)
+        ? `${baseUrl}#rl-scroll=${page.scrollX},${page.scrollY}`
+        : page.url;
 
       return `
         <div class="page-item" id="page-card-${page.id}">
@@ -351,7 +355,7 @@ function renderPages() {
           </div>
           <img class="page-favicon" src="${favSrc}" onerror="this.src=DEFAULT_FAVICON;this.onerror=null;">
           <div class="page-info">
-            <a class="page-title" href="${page.url}" target="_blank" data-url="${page.url}">${escapeHtml(page.title)}</a>
+            <a class="page-title" href="${scrollUrl}" target="_blank" data-url="${page.url}">${escapeHtml(page.title)}</a>
             <div class="page-url">${displayDomain}</div>
             ${descHtml}
             ${notesHtml}
@@ -366,16 +370,7 @@ function renderPages() {
   pagesList.querySelectorAll(".page-title").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
-      const pageId = link.closest(".page-item").id.replace("page-card-", "");
-      const page = allPages.find((p) => p.id === pageId);
-      
-      if (page && (page.scrollX > 0 || page.scrollY > 0)) {
-        const hash = `#rl-scroll=${page.scrollX},${page.scrollY}`;
-        const cleanUrl = page.url.includes("#") ? page.url.split("#")[0] : page.url;
-        chrome.tabs.create({ url: cleanUrl + hash });
-      } else {
-        chrome.tabs.create({ url: link.dataset.url });
-      }
+      chrome.tabs.create({ url: link.href });
     });
   });
 
