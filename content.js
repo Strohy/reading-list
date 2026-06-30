@@ -1,3 +1,5 @@
+window.hasReadingListContentScriptLoaded = true;
+
 // Listen for messages from background script
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "showSaveModal") {
@@ -315,18 +317,15 @@ function showToast(message, type = "success") {
       const cleanUrl = window.location.href.replace(hashRemover, "");
       window.history.replaceState(null, null, cleanUrl);
 
-      const performScroll = () => window.scrollTo(x, y);
+      const performScroll = () => window.scrollTo({ top: y, left: x, behavior: "smooth" });
 
-      // Attempt scroll at multiple phases to account for async page layout adjustments
       if (document.readyState === "complete") {
         performScroll();
       } else {
         window.addEventListener("load", performScroll);
       }
-      setTimeout(performScroll, 100);
-      setTimeout(performScroll, 300);
-      setTimeout(performScroll, 800);
-      setTimeout(performScroll, 1500);
+      // Fallback for pages with late async layout shifts
+      setTimeout(performScroll, 1200);
     }
   }
 })();
