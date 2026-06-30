@@ -8,6 +8,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   } else if (request.action === "showToast") {
     showToast(request.text, request.type);
     sendResponse({ success: true });
+  } else if (request.action === "getScrollPosition") {
+    sendResponse({ scrollX: window.scrollX || 0, scrollY: window.scrollY || 0 });
   }
   return true;
 });
@@ -85,31 +87,31 @@ function showSaveModal(data) {
   // Create overlay
   const overlay = document.createElement("div");
   overlay.id = "rl-extension-modal-overlay";
-  
+
   // Create modal container
   const container = document.createElement("div");
   container.className = "rl-modal-container";
-  
+
   // HTML layout
   container.innerHTML = `
     <div class="rl-modal-header">
       <h3>Save to Reading List</h3>
       <button class="rl-modal-close-btn" id="rlCloseBtn">&times;</button>
     </div>
-    
+
     <div class="rl-form-group">
       <label for="rlInputTitle">Title</label>
-      <input type="text" id="rlInputTitle" class="rl-input" value="${meta.title}">
+      <input type="text" id="rlInputTitle" class="rl-input">
     </div>
 
     <div class="rl-form-group">
       <label for="rlInputUrl">URL</label>
-      <input type="text" id="rlInputUrl" class="rl-input" value="${meta.url}" readonly>
+      <input type="text" id="rlInputUrl" class="rl-input" readonly>
     </div>
 
     <div class="rl-form-group">
       <label for="rlInputDesc">Description</label>
-      <textarea id="rlInputDesc" class="rl-textarea">${meta.description}</textarea>
+      <textarea id="rlInputDesc" class="rl-textarea"></textarea>
     </div>
 
     <div class="rl-form-group">
@@ -120,7 +122,7 @@ function showSaveModal(data) {
         </select>
         <button id="rlAddCategoryToggle" class="rl-btn-icon" title="Create new category">+</button>
       </div>
-      
+
       <!-- Inline Category Creator -->
       <div id="rlInlineCategoryCreator" class="rl-inline-creator">
         <span class="rl-inline-creator-title">Create Category</span>
@@ -151,9 +153,14 @@ function showSaveModal(data) {
       <button id="rlSaveBtn" class="rl-btn rl-btn-primary">Save Page</button>
     </div>
   `;
-  
+
   overlay.appendChild(container);
   document.body.appendChild(overlay);
+
+  // Populate field values via DOM to safely handle special characters
+  document.getElementById("rlInputTitle").value = meta.title;
+  document.getElementById("rlInputUrl").value = meta.url;
+  document.getElementById("rlInputDesc").value = meta.description;
   
   // Trigger entry animation
   setTimeout(() => {

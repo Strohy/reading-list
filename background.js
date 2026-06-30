@@ -47,13 +47,30 @@ async function triggerSavePage() {
     }
 
     // Get categories first
-    chrome.storage.local.get(["categories"], async (result) => {
+    chrome.storage.local.get(["categories", "savedPages"], async (result) => {
       const categories = result.categories || [{ id: "default", name: "Default", parentId: null }];
+      const savedPages = result.savedPages || [];
+      const existingPage = savedPages.find(p => p.url === tab.url) || null;
 
       // Ensure content script is injected
       await ensureContentScriptInjected(tab.id);
 
-      // Extract description and favicon if possible, then show modal
+      if (existingPage) {
+        // Page already saved — silently update scroll position only
+        chrome.tabs.sendMessage(tab.id, { action: "getScrollPosition" }, (response) => {
+          if (chrome.runtime.lastError || !response) return;
+          const index = savedPages.findIndex(p => p.url === tab.url);
+          if (index === -1) return;
+          savedPages[index] = { ...savedPages[index], scrollX: response.scrollX, scrollY: response.scrollY };
+          chrome.storage.local.set({ savedPages }, () => {
+            chrome.tabs.sendMessage(tab.id, { action: "showToast", text: "Page updated", type: "success" });
+            chrome.runtime.sendMessage({ action: "pagesUpdated" }).catch(() => {});
+          });
+        });
+        return;
+      }
+
+      // New page — show save modal
       chrome.tabs.sendMessage(
         tab.id,
         {
