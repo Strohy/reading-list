@@ -19,8 +19,8 @@
   "commands": {
     "save-page": {
       "suggested_key": {
-        "default": "Alt+S",
-        "mac": "Alt+S"
+        "default": "Alt+Z",
+        "mac": "Alt+Z"
       },
       "description": "Save current page to Reading List"
     }
