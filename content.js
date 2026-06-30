@@ -9,7 +9,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     showToast(request.text, request.type);
     sendResponse({ success: true });
   } else if (request.action === "getScrollPosition") {
-    sendResponse({ scrollX: window.scrollX || 0, scrollY: window.scrollY || 0 });
+    sendResponse({ scrollX: Math.round(window.scrollX || 0), scrollY: Math.round(window.scrollY || 0) });
   }
   return true;
 });
@@ -66,9 +66,9 @@ function scrapeMetadata() {
     faviconUrl = `${window.location.origin}/favicon.ico`;
   }
 
-  // Capture current scroll positions
-  const scrollX = window.scrollX || window.pageXOffset || 0;
-  const scrollY = window.scrollY || window.pageYOffset || 0;
+  // Capture current scroll positions (rounded to avoid float values on high-DPI displays)
+  const scrollX = Math.round(window.scrollX || window.pageXOffset || 0);
+  const scrollY = Math.round(window.scrollY || window.pageYOffset || 0);
   
   return { title, url, description: metaDesc.trim(), faviconUrl, scrollX, scrollY };
 }
@@ -320,7 +320,7 @@ function showToast(message, type = "success") {
       const y = parseInt(match[2], 10);
       
       // Clean up the URL hash immediately so user has a clean URL in address bar
-      const hashRemover = /#rl-scroll=\d+,\d+/;
+      const hashRemover = /#rl-scroll=[\d.]+,[\d.]+/;
       const cleanUrl = window.location.href.replace(hashRemover, "");
       window.history.replaceState(null, null, cleanUrl);
 
