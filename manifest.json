@@ -1,7 +1,7 @@
 {
   "name": "Webpage Reading List",
-  "description": "Save and organize webpages into a nested, categorized list with custom notes.",
-  "version": "1.0",
+  "description": "Save and organize webpages into a nested, categorized list with custom notes and scroll positions.",
+  "version": "1.1",
   "manifest_version": 3,
   "permissions": [
     "activeTab",
@@ -19,10 +19,18 @@
   "commands": {
     "save-page": {
       "suggested_key": {
-        "default": "Alt+Z",
-        "mac": "Alt+Z"
+        "default": "Alt+S",
+        "mac": "Alt+S"
       },
       "description": "Save current page to Reading List"
     }
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ]
 }

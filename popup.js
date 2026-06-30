@@ -366,7 +366,16 @@ function renderPages() {
   pagesList.querySelectorAll(".page-title").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
-      chrome.tabs.create({ url: link.dataset.url });
+      const pageId = link.closest(".page-item").id.replace("page-card-", "");
+      const page = allPages.find((p) => p.id === pageId);
+      
+      if (page && (page.scrollX > 0 || page.scrollY > 0)) {
+        const hash = `#rl-scroll=${page.scrollX},${page.scrollY}`;
+        const cleanUrl = page.url.includes("#") ? page.url.split("#")[0] : page.url;
+        chrome.tabs.create({ url: cleanUrl + hash });
+      } else {
+        chrome.tabs.create({ url: link.dataset.url });
+      }
     });
   });
 

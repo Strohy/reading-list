@@ -61,8 +61,12 @@ function scrapeMetadata() {
   } else {
     faviconUrl = `${window.location.origin}/favicon.ico`;
   }
+
+  // Capture current scroll positions
+  const scrollX = window.scrollX || window.pageXOffset || 0;
+  const scrollY = window.scrollY || window.pageYOffset || 0;
   
-  return { title, url, description: metaDesc.trim(), faviconUrl };
+  return { title, url, description: metaDesc.trim(), faviconUrl, scrollX, scrollY };
 }
 
 // Display the save webpage modal
@@ -254,7 +258,9 @@ function showSaveModal(data) {
       description,
       categoryId,
       notes,
-      faviconUrl: meta.faviconUrl
+      faviconUrl: meta.faviconUrl,
+      scrollX: meta.scrollX,
+      scrollY: meta.scrollY
     };
 
     chrome.runtime.sendMessage({
@@ -295,3 +301,32 @@ function showToast(message, type = "success") {
     }, 300);
   }, 3000);
 }
+
+// Restore scroll position if parameters exist in the URL hash
+(function restoreScrollPosition() {
+  if (window.location.hash.startsWith("#rl-scroll=")) {
+    const match = window.location.hash.match(/#rl-scroll=(\d+),(\d+)/);
+    if (match) {
+      const x = parseInt(match[1], 10);
+      const y = parseInt(match[2], 10);
+      
+      // Clean up the URL hash immediately so user has a clean URL in address bar
+      const hashRemover = /#rl-scroll=\d+,\d+/;
+      const cleanUrl = window.location.href.replace(hashRemover, "");
+      window.history.replaceState(null, null, cleanUrl);
+
+      const performScroll = () => window.scrollTo(x, y);
+
+      // Attempt scroll at multiple phases to account for async page layout adjustments
+      if (document.readyState === "complete") {
+        performScroll();
+      } else {
+        window.addEventListener("load", performScroll);
+      }
+      setTimeout(performScroll, 100);
+      setTimeout(performScroll, 300);
+      setTimeout(performScroll, 800);
+      setTimeout(performScroll, 1500);
+    }
+  }
+})();

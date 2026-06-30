@@ -12,6 +12,7 @@ A premium Chrome browser extension for saving and organizing webpages into a nes
 4. **Smart Folder Navigation**: Explore directories using clean navigation breadcrumbs and animated subfolder chips with page counts.
 5. **Robust Deletion**: Safely delete folders. Subfolders are automatically promoted up a level, and pages are transferred to parent folders to prevent data loss.
 6. **Data Backups**: Export your entire reading list as a portable JSON backup (which can be imported/restored) or a CSV file for spreadsheets.
+7. **Scroll Position Resume**: Automatically saves your horizontal and vertical scroll coordinates when bookmarked. Reopening the page from the Reading List instantly restores your reading position, scrolling you back to exactly where you left off. It dynamically handles asynchronous layout loads and cleans up the address bar URL instantly.
 
 ---
 
