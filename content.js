@@ -87,6 +87,7 @@ function showSaveModal(data) {
   // Create overlay
   const overlay = document.createElement("div");
   overlay.id = "rl-extension-modal-overlay";
+  overlay.tabIndex = -1;
 
   // Create modal container
   const container = document.createElement("div");
@@ -156,6 +157,7 @@ function showSaveModal(data) {
 
   overlay.appendChild(container);
   document.body.appendChild(overlay);
+  overlay.focus();
 
   // Populate field values via DOM to safely handle special characters
   document.getElementById("rlInputTitle").value = meta.title;
@@ -191,6 +193,19 @@ function showSaveModal(data) {
       closeModal();
     }
   };
+
+  overlay.addEventListener("keydown", (e) => {
+    const tag = document.activeElement?.tagName;
+    const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    if (isTyping) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      saveBtn.click();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal();
+    }
+  });
 
   // Toggle category panel
   addCategoryToggle.onclick = () => {
