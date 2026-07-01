@@ -6,7 +6,7 @@ A premium Chrome browser extension for saving and organizing webpages into a nes
 
 ## Key Features
 
-1. **In-Page Save Modal**: Press `Alt+S` or click "SAVE CURRENT PAGE" in the popup to open a premium, isolated modal on the webpage. Edit the page title, category folder, extracted description, and write personal notes without leaving the tab.
+1. **In-Page Save Modal**: Press `Alt+Z` or click "SAVE CURRENT PAGE" in the popup to open a premium, isolated modal on the webpage. Edit the page title, category folder, extracted description, and write personal notes without leaving the tab.
 2. **Infinite Category Nesting**: Organize your bookmarks into complex directory structures (e.g., `Tech > Javascript > React`). Create folders and subfolders inline directly from the save modal or the popup dashboard.
 3. **Advanced Search**: Instantly find saved pages by searching through titles, descriptions, custom notes, or URLs.
 4. **Smart Folder Navigation**: Explore directories using clean navigation breadcrumbs and animated subfolder chips with page counts.
@@ -40,6 +40,6 @@ To load and use this extension in Google Chrome or any Chromium-based browser (E
 
 ## How to Use
 
-- **Save Current Tab**: Press `Alt+S` on any webpage, or click the extension icon and select `SAVE CURRENT PAGE`. An inline modal will slide into view on the webpage.
+- **Save Current Tab**: Press `Alt+Z` on any webpage, or click the extension icon and select `SAVE CURRENT PAGE`. An inline modal will slide into view on the webpage.
 - **Filter and Search**: Open the extension popup, use the search bar to query bookmarks, and click on subfolder chips or breadcrumbs to navigate your directories.
 - **Inline Editing**: Click the pencil icon next to any bookmark in the popup list to edit its title, notes, description, or move it to a different category.
