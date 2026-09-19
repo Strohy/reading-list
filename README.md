@@ -29,11 +29,23 @@ A premium Chrome browser extension for saving and organizing webpages into a nes
 
 To load and use this extension in Google Chrome or any Chromium-based browser (Edge, Brave, Opera, etc.):
 
+### 1. Download the Repository
+
+1. Click the green **Code** button at the top of this repository page.
+2. Select **Download ZIP** and extract the files to a folder on your computer.
+   - Alternatively, if you have Git installed, run:
+
+```bash
+git clone https://github.com/Strohy/reading-list.git
+```
+
+### 2. Install in Chrome
+
 1. Open Google Chrome.
 2. Navigate to the Extensions page by entering `chrome://extensions/` in the address bar.
 3. Enable **Developer mode** by toggling the switch in the top-right corner.
 4. Click the **Load unpacked** button in the top-left corner.
-5. Select the extension directory: `D:\Projects\reading-list`.
+5. Select the extension directory: the folder containing `manifest.json` (for example, `D:\Projects\reading-list`).
 6. Pin the "Webpage Reading List Manager" extension to your toolbar for quick access!
 
 ---
